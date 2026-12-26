@@ -1,0 +1,75 @@
+  1 19:15 neg   killed   `IF ACCT-FROZEN` to `IF NOT (ACCT-FROZEN)`
+  2 20:16 del   killed   `MOVE "FROZEN" TO WS-RESULT` to `CONTINUE`
+  3 20:21 move  killed   `MOVE "FROZEN" TO` to `MOVE ZERO TO`
+  4 22:16 verb  killed   `ADD .. TO` to `SUBTRACT .. FROM`
+  5 22:16 del   killed   `ADD WS-AMOUNT TO ACCT-BALANCE ON SIZE ...` to `CONTINUE`
+  6 23:34 del   survived `MOVE "OVERFLOW" TO WS-RESULT` to `CONTINUE`
+  7 23:39 move  survived `MOVE "OVERFLOW" TO` to `MOVE ZERO TO`
+  8 24:38 del   killed   `MOVE "OK" TO WS-RESULT` to `CONTINUE`
+  9 24:43 move  killed   `MOVE "OK" TO` to `MOVE ZERO TO`
+ 10 29:12 del   survived `MOVE 0 TO WS-FEE` to `CONTINUE`
+ 11 29:17 move  killed   `MOVE 0 TO` to `MOVE 1 TO`
+ 12 29:17 const killed   `0` to `-1`
+ 13 30:15 neg   killed   `IF WS-AMOUNT IS GREATER THAN OR EQUAL TO 500` to `IF NOT (WS-AMOUNT IS GREATER THAN OR EQUAL TO 500)`
+ 14 30:28 ror   survived `GREATER THAN OR EQUAL TO` to `>`
+ 15 30:28 ror   killed   `GREATER THAN OR EQUAL TO` to `<`
+ 16 30:53 const survived `500` to `501`
+ 17 30:53 const survived `500` to `499`
+ 18 31:16 del   killed   `MOVE 2.50 TO WS-FEE` to `CONTINUE`
+ 19 31:21 move  killed   `MOVE 2.50 TO` to `MOVE ZERO TO`
+ 20 31:21 const killed   `2.50` to `2.51`
+ 21 31:21 const killed   `2.50` to `2.49`
+ 22 33:15 neg   killed   `IF ACCT-BALANCE - WS-AMOUNT - WS-FEE < 0 - ACCT-LIMIT OR ACCT-FROZEN` to `IF NOT (ACCT-BALANCE - WS-AMOUNT - WS-FEE < 0 - ACCT-LIMIT OR ACCT-FROZEN)`
+ 23 33:28 aor   killed   `-` to `+`
+ 24 33:40 aor   survived `-` to `+`
+ 25 33:49 ror   survived `<` to `<=`
+ 26 33:49 ror   killed   `<` to `>=`
+ 27 33:51 const survived `0` to `1`
+ 28 33:51 const survived `0` to `-1`
+ 29 33:53 aor   survived `-` to `+`
+ 30 34:15 lcr   killed   `OR` to `AND`
+ 31 35:16 del   killed   `MOVE "DECLINED" TO WS-RESULT` to `CONTINUE`
+ 32 35:21 move  killed   `MOVE "DECLINED" TO` to `MOVE ZERO TO`
+ 33 37:16 verb  killed   `SUBTRACT .. FROM` to `ADD .. TO`
+ 34 37:16 del   killed   `SUBTRACT WS-AMOUNT FROM ACCT-BALANCE` to `CONTINUE`
+ 35 38:16 verb  killed   `SUBTRACT .. FROM` to `ADD .. TO`
+ 36 38:16 del   killed   `SUBTRACT WS-FEE FROM ACCT-BALANCE` to `CONTINUE`
+ 37 39:16 del   killed   `MOVE "OK" TO WS-RESULT` to `CONTINUE`
+ 38 39:21 move  killed   `MOVE "OK" TO` to `MOVE ZERO TO`
+ 39 43:12 del   survived `MOVE ZERO TO WS-INTEREST` to `CONTINUE`
+ 40 43:17 move  survived `MOVE ZERO TO` to `MOVE 1 TO`
+ 41 45:34 ror   survived `NOT >` to `<`
+ 42 45:34 ror   killed   `NOT >` to `>`
+ 43 45:40 const survived `0` to `1`
+ 44 45:40 const survived `0` to `-1`
+ 45 46:20 del   survived `MOVE 0 TO WS-RATE` to `CONTINUE`
+ 46 46:25 move  survived `MOVE 0 TO` to `MOVE 1 TO`
+ 47 46:25 const survived `0` to `-1`
+ 48 47:34 ror   survived `<` to `<=`
+ 49 47:34 ror   survived `<` to `>=`
+ 50 47:36 const survived `10000` to `10001`
+ 51 47:36 const survived `10000` to `9999`
+ 52 48:20 del   killed   `MOVE 0.0100 TO WS-RATE` to `CONTINUE`
+ 53 48:25 move  killed   `MOVE 0.0100 TO` to `MOVE ZERO TO`
+ 54 48:25 const survived `0.0100` to `0.0101`
+ 55 48:25 const survived `0.0100` to `0.0099`
+ 56 50:20 del   survived `MOVE 0.0200 TO WS-RATE` to `CONTINUE`
+ 57 50:25 move  survived `MOVE 0.0200 TO` to `MOVE ZERO TO`
+ 58 50:25 const survived `0.0200` to `0.0201`
+ 59 50:25 const survived `0.0200` to `0.0199`
+ 60 52:12 del   killed   `PERFORM VARYING WS-I FROM 1 BY ...` to `CONTINUE`
+ 61 52:38 const survived `1` to `2`
+ 62 52:38 const survived `1` to `0`
+ 63 52:43 const survived `1` to `2`
+ 64 52:56 ror   survived `>` to `>=`
+ 65 52:56 ror   killed   `>` to `<=`
+ 66 53:16 del   killed   `COMPUTE WS-INTEREST ROUNDED = WS-INTEREST + ...` to `CONTINUE`
+ 67 54:32 aor   killed   `+` to `-`
+ 68 54:47 aor   survived `*` to `/`
+ 69 54:57 aor   survived `/` to `*`
+ 70 54:59 const survived `365` to `366`
+ 71 54:59 const survived `365` to `364`
+ 72 56:12 verb  survived `MULTIPLY .. BY` to `DIVIDE .. INTO`
+ 73 56:12 del   survived `MULTIPLY 1 BY WS-INTEREST` to `CONTINUE`
+ 74 56:21 const survived `1` to `2`
+ 75 56:21 const killed   `1` to `0`
