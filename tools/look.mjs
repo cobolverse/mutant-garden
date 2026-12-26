@@ -18,7 +18,8 @@ const server = createServer(async (req, res) => {
     const body = await readFile(join(site, path.endsWith("/") ? `${path}index.html` : path));
     res.writeHead(200, { "content-type": TYPES[extname(path)] ?? "text/html" }).end(body);
   } catch { res.writeHead(404).end("not found"); }
-}).listen(0, "127.0.0.1");
+});
+await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const url = `http://127.0.0.1:${server.address().port}/`;
 
 const browser = await chromium.launch({
