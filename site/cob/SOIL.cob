@@ -69,7 +69,7 @@
            COMPUTE OUT-G = 0.86 - 0.30 * SHADE
            COMPUTE OUT-B = 0.72 + 0.12 * SHADE
       *    A low sun, and a glow around it.
-           COMPUTE SUN = FUNCTION SQRT(((X - 0.55) * SCREEN-W
+           COMPUTE SUN = FUNCTION SQRT(((X - 0.12) * SCREEN-W
                   / SCREEN-H) ** 2 + (Y - 0.62) ** 2)
            IF SUN < 0.07
                MOVE 1 TO OUT-R
@@ -87,9 +87,10 @@
            COMPUTE OUT-G = 0.56 + 0.14 * SHADE
            COMPUTE OUT-B = 0.50 + 0.18 * SHADE.
        PAINT-THE-GRASS.
-           COMPUTE SHADE = 0.05 * FUNCTION SIN(ACROSS * 61
-                  + 9 * FUNCTION SIN(Z * 23))
-                  + 0.04 * FUNCTION SIN(Z * 140 + ACROSS * 13)
+           COMPUTE SHADE = 0.025 * FUNCTION SIN(ACROSS * 37
+                  + 5 * FUNCTION SIN(Z * 17))
+                  + 0.02 * FUNCTION SIN(Z * 90 + ACROSS * 11)
+                  + 0.015 * FUNCTION SIN(ACROSS * 300 + Z * 410)
            COMPUTE OUT-R = 0.30 + SHADE + 0.08 * Z
            COMPUTE OUT-G = 0.50 + SHADE + 0.06 * Z
            COMPUTE OUT-B = 0.22 + SHADE * 0.5 + 0.06 * Z.

@@ -11,9 +11,9 @@
     { "id": "date", "repo": "cobolverse/cobstd", "suite": "tests/date-internals.cut",
       "library": { "COBSTD": "copy" },
       "about": "cobstd's date module: days between, add days, weekdays, ISO dates" },
-    { "id": "bank", "repo": "vendor/cobmut", "suite": "examples/bank.cut",
+    { "id": "bank", "repo": "vendor/cobmut", "home": "cobmut", "suite": "examples/bank.cut",
       "about": "cobmut's example bank account: deposits, fees and interest" },
-    { "id": "grades", "repo": "vendor/cobmut", "suite": "examples/grades.cut",
+    { "id": "grades", "repo": "vendor/cobmut", "home": "cobmut", "suite": "examples/grades.cut",
       "about": "cobmut's free-format example: grading a class" }
   ]
 }

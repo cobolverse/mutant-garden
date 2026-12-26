@@ -88,6 +88,7 @@ def harvest(bed, args):
             "program": p["program"],
             "suites": p["suites"],
             "about": bed.get("about", ""),
+            "home": bed.get("home") or bed["repo"].split("/")[-1],
             "killed": p["killed"], "survived": p["survived"], "invalid": p["invalid"], "score": p["score"],
             "source": source,
             "mutants": [{

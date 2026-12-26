@@ -58,7 +58,7 @@ function layout() {
   }
   const { cols, rows } = best;
   rowDz = 1 / rows;
-  const size = Math.min(6.2 * best.colPx / h, 6.6 * best.rowPx / h);
+  const size = Math.min(9 * best.colPx / h, 9.6 * best.rowPx / h);
   let cursor = rows - 0.2;
   labelsAt = [];
   BEDS.fill(0);
@@ -129,6 +129,7 @@ $("#wind").addEventListener("input", (e) => stage?.turn("WIND", +e.target.value)
 
 /* ---- the words */
 const shortName = (bed) => bed.program.split("/").pop();
+const home = (bed) => bed.home ?? bed.repo.split("/")[1];
 const where = (p) => `${shortName(p.bed)}:${p.m.line}`;
 const fateWord = (p) => p.status === 1 ? "in bloom" : p.status === 0 ? "wilted" : "a stone";
 const killedHow = { fail: "failed", error: "crashed", timeout: "hung until it timed out" };
@@ -171,7 +172,7 @@ function placeLabels() {
   $("#labels").innerHTML = beds.map((bed, b) => {
     const at = labelsAt[b];
     return `<button type="button" data-bed="${b}" aria-pressed="${b === chosenBed}" style="left:${((at.x + 1) / 2) * w}px;top:${((1 - at.y) / 2) * h - 2}px">
-      <b>${esc(shortName(bed))}</b> <span class="s">${esc(bed.repo.split("/")[1])} · ${bed.score}% · ${bed.killed} wilted, ${bed.survived} in bloom</span></button>`;
+      <b>${esc(shortName(bed))}</b> <span class="sc">${bed.score}%</span> <span class="s">${esc(home(bed))} · ${bed.killed} wilted, ${bed.survived} in bloom</span></button>`;
   }).join("");
 }
 $("#labels").addEventListener("click", (e) => {
@@ -204,7 +205,7 @@ canvas.addEventListener("pointermove", (ev) => {
   const p = plants[i];
   tip.hidden = false;
   tip.style.left = `${Math.min(ev.clientX + 14, innerWidth - 350)}px`;
-  tip.style.top = `${ev.clientY + 16}px`;
+  tip.style.top = `${Math.min(ev.clientY + 16, innerHeight - 70)}px`;
   tip.innerHTML = `<span class="st">${esc(where(p))}</span> · ${ticks(p.m.change)}<br>${p.status === 0
     ? `wilted: <i>${esc(p.m.killed_by)}</i> ${killedHow[p.m.how] ?? "failed"}` : p.status === 1 ? "in bloom: no test noticed" : "a stone: didn't compile"}`;
 });
@@ -217,7 +218,7 @@ function openPlant(i) {
   const p = plants[i], m = p.m, bed = p.bed;
   $("#beds").hidden = true;
   $("#card").hidden = false;
-  $("#card-where").textContent = `${bed.repo} · ${bed.program}:${m.line}:${m.col} · mutant ${m.id} of ${bed.mutants.length} · ${m.op}`;
+  $("#card-where").textContent = `${home(bed)} · ${bed.program}:${m.line}:${m.col} · mutant ${m.id} of ${bed.mutants.length} · ${m.op}`;
   $("#card-title").innerHTML = ticks(m.change);
   const tag = p.status === 1 ? `<span class="tag bloom">In bloom</span>` : p.status === 2 ? `<span class="tag stone">Stone</span>`
     : `<span class="tag ${m.how === "timeout" ? "timeout" : m.how === "error" ? "error" : "wilt"}">Wilted</span>`;
@@ -262,7 +263,7 @@ function openList(b = -1) {
   if (b >= 0) $(`#bed-${b}`)?.scrollIntoView({ block: "start" });
 }
 $("#list-toggle").addEventListener("click", () => ($("#beds").hidden ? openList() : closeAll()));
-$("#bed-list").innerHTML = beds.map((bed, b) => `<h3 id="bed-${b}">${esc(bed.program)} <small>${esc(bed.repo)}</small></h3>
+$("#bed-list").innerHTML = beds.map((bed, b) => `<h3 id="bed-${b}">${esc(bed.program)} <small>${esc(home(bed))}</small></h3>
   <p class="about">${esc(bed.about)}. Mutation score ${bed.score}%: ${bed.killed} wilted, ${bed.survived} in bloom${bed.invalid ? `, ${bed.invalid} stones` : ""}.</p>
   <ul>${plants.filter((p) => p.b === b).map((p) => `<li><button type="button" data-plant="${plants.indexOf(p)}">
     <span>line ${p.m.line}</span><span class="st ${p.status === 1 ? "bloom" : "wilt"}">${fateWord(p)}</span><code>${ticks(p.m.change)}</code></button></li>`).join("")}</ul>`).join("");

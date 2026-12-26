@@ -186,12 +186,12 @@
                        COMPUTE PETAL-B = 0.14 + 0.08 * PETAL-B
       *            a plain wilt, for one that a test failed
                    WHEN OTHER
-                       MOVE 0.50 TO STALK-R
-                       MOVE 0.42 TO STALK-G
-                       MOVE 0.21 TO STALK-B
-                       COMPUTE PETAL-R = 0.42 + 0.30 * PETAL-R
-                       COMPUTE PETAL-G = 0.28 + 0.22 * PETAL-G
-                       COMPUTE PETAL-B = 0.14 + 0.14 * PETAL-B
+                       MOVE 0.78 TO STALK-R
+                       MOVE 0.64 TO STALK-G
+                       MOVE 0.34 TO STALK-B
+                       COMPUTE PETAL-R = 0.50 + 0.30 * PETAL-R
+                       COMPUTE PETAL-G = 0.36 + 0.22 * PETAL-G
+                       COMPUTE PETAL-B = 0.18 + 0.14 * PETAL-B
                END-EVALUATE
            END-IF.
 
