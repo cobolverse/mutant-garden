@@ -1,0 +1,51 @@
+  1 21:23 ror   survived `>=` to `>`
+  2 21:23 ror   killed   `>=` to `<`
+  3 21:26 const survived `90` to `91`
+  4 21:26 const survived `90` to `89`
+  5 21:29 del   killed   `MOVE "A" TO WS-GRADE` to `CONTINUE`
+  6 21:34 move  killed   `MOVE "A" TO` to `MOVE ZERO TO`
+  7 22:23 ror   killed   `>=` to `>`
+  8 22:23 ror   killed   `>=` to `<`
+  9 22:26 const killed   `80` to `81`
+ 10 22:26 const survived `80` to `79`
+ 11 22:29 del   killed   `MOVE "B" TO WS-GRADE` to `CONTINUE`
+ 12 22:34 move  killed   `MOVE "B" TO` to `MOVE ZERO TO`
+ 13 23:23 ror   survived `>=` to `>`
+ 14 23:23 ror   killed   `>=` to `<`
+ 15 23:26 const survived `70` to `71`
+ 16 23:26 const survived `70` to `69`
+ 17 23:29 del   survived `MOVE "C" TO WS-GRADE` to `CONTINUE`
+ 18 23:34 move  survived `MOVE "C" TO` to `MOVE ZERO TO`
+ 19 24:29 del   killed   `MOVE "F" TO WS-GRADE` to `CONTINUE`
+ 20 24:34 move  killed   `MOVE "F" TO` to `MOVE ZERO TO`
+ 21 28:5 del   survived `MOVE 0 TO WS-TOTAL WS-PASSED` to `CONTINUE`
+ 22 28:10 move  killed   `MOVE 0 TO` to `MOVE 1 TO`
+ 23 28:10 const killed   `0` to `-1`
+ 24 29:5 del   killed   `PERFORM VARYING WS-I FROM 1 BY ...` to `CONTINUE`
+ 25 29:31 const killed   `1` to `2`
+ 26 29:31 const survived `1` to `0`
+ 27 29:36 const killed   `1` to `2`
+ 28 29:49 ror   survived `>` to `>=`
+ 29 29:49 ror   killed   `>` to `<=`
+ 30 29:51 const killed   `5` to `6`
+ 31 29:51 const survived `5` to `4`
+ 32 30:9 verb  killed   `ADD .. TO` to `SUBTRACT .. FROM`
+ 33 30:9 del   killed   `ADD WS-ENTRY ( WS-I ) TO ...` to `CONTINUE`
+ 34 31:12 neg   killed   `IF WS-ENTRY ( WS-I ) >= 70 AND WS-ENTRY ( WS-I ) <= 100` to `IF NOT (WS-ENTRY ( WS-I ) >= 70 AND WS-ENTRY ( WS-I ) <= 100)`
+ 35 31:27 ror   killed   `>=` to `>`
+ 36 31:27 ror   killed   `>=` to `<`
+ 37 31:30 const killed   `70` to `71`
+ 38 31:30 const killed   `70` to `69`
+ 39 31:33 lcr   killed   `AND` to `OR`
+ 40 31:52 ror   killed   `<=` to `<`
+ 41 31:52 ror   killed   `<=` to `>`
+ 42 31:55 const survived `100` to `101`
+ 43 31:55 const killed   `100` to `99`
+ 44 32:13 verb  killed   `ADD .. TO` to `SUBTRACT .. FROM`
+ 45 32:13 del   killed   `ADD 1 TO WS-PASSED` to `CONTINUE`
+ 46 32:17 const killed   `1` to `2`
+ 47 32:17 const killed   `1` to `0`
+ 48 35:5 verb  killed   `DIVIDE` to `MULTIPLY`
+ 49 35:5 del   killed   `DIVIDE WS-TOTAL BY 5 GIVING WS-AVERAGE ...` to `CONTINUE`
+ 50 35:24 const killed   `5` to `6`
+ 51 35:24 const killed   `5` to `4`

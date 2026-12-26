@@ -1,0 +1,29 @@
+*> grades.cut -- tests for the free-format grades.cob
+TESTSUITE "Grades"
+PROGRAM "grades.cob"
+
+TESTCASE "90 and up is an A"
+    MOVE 95 TO WS-SCORE
+    PERFORM LETTER-GRADE
+    EXPECT WS-GRADE TO BE "A"
+
+TESTCASE "exactly 80 is a B"
+    MOVE 80 TO WS-SCORE
+    PERFORM LETTER-GRADE
+    EXPECT WS-GRADE TO BE "B"
+
+TESTCASE "a 50 fails"
+    MOVE 50 TO WS-SCORE
+    PERFORM LETTER-GRADE
+    EXPECT WS-GRADE TO BE "F"
+
+TESTCASE "the summary counts passes and averages"
+    MOVE 100 TO WS-ENTRY(1)
+    MOVE 70  TO WS-ENTRY(2)
+    MOVE 69  TO WS-ENTRY(3)
+    MOVE 85  TO WS-ENTRY(4)
+    MOVE 0   TO WS-ENTRY(5)
+    PERFORM SUMMARIZE
+    EXPECT WS-PASSED TO BE 3
+    EXPECT WS-TOTAL TO BE 324
+    EXPECT WS-AVERAGE TO BE 64.8

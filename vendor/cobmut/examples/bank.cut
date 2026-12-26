@@ -1,0 +1,49 @@
+      *> bank.cut -- cutlass tests for bank.cbl, deliberately incomplete:
+      *> run cobmut on it to see which bugs these tests would let through.
+       TESTSUITE "Bank account"
+       PROGRAM "bank.cbl"
+
+       BEFORE-EACH
+           MOVE 0 TO ACCT-BALANCE
+           MOVE 0 TO ACCT-LIMIT
+           SET ACCT-OPEN TO TRUE
+           MOVE SPACES TO WS-RESULT
+
+       TESTCASE "a deposit adds to the balance"
+           MOVE 100 TO WS-AMOUNT
+           PERFORM DEPOSIT
+           EXPECT ACCT-BALANCE TO BE 100
+           EXPECT WS-RESULT TO BE "OK"
+
+       TESTCASE "a frozen account takes no deposits"
+           SET ACCT-FROZEN TO TRUE
+           MOVE 100 TO WS-AMOUNT
+           PERFORM DEPOSIT
+           EXPECT ACCT-BALANCE TO BE 0
+           EXPECT WS-RESULT TO BE "FROZEN"
+
+       TESTCASE "a small withdrawal has no fee"
+           MOVE 300 TO ACCT-BALANCE
+           MOVE 100 TO WS-AMOUNT
+           PERFORM WITHDRAW
+           EXPECT ACCT-BALANCE TO BE 200
+           EXPECT WS-RESULT TO BE "OK"
+
+       TESTCASE "a large withdrawal pays a fee"
+           MOVE 1000 TO ACCT-BALANCE
+           MOVE 600 TO WS-AMOUNT
+           PERFORM WITHDRAW
+           EXPECT ACCT-BALANCE TO BE 397.50
+
+       TESTCASE "an overdraft past the limit is declined"
+           MOVE 50 TO ACCT-BALANCE
+           MOVE 100 TO WS-AMOUNT
+           PERFORM WITHDRAW
+           EXPECT WS-RESULT TO BE "DECLINED"
+           EXPECT ACCT-BALANCE TO BE 50
+
+       TESTCASE "interest accrues daily"
+           MOVE 3650 TO ACCT-BALANCE
+           MOVE 10 TO WS-DAYS
+           PERFORM ACCRUE
+           EXPECT WS-INTEREST > 0

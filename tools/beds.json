@@ -1,0 +1,19 @@
+{
+  "_": "One bed per program under test. repo is cloned at its default branch (or 'vendor/cobmut' in this repository); suite is a .cut file or a folder of them, relative to the repo; library maps a COPY library name to a folder of copybooks.",
+  "beds": [
+    { "id": "payroll", "repo": "cobolverse/cutlass", "suite": "examples",
+      "about": "cutlass's own example: overtime, tax bands and mocks" },
+    { "id": "invoice", "repo": "cobolverse/cobcov", "suite": "examples/invoice.cut",
+      "about": "cobcov's example invoice: discounts, tax and totals" },
+    { "id": "str", "repo": "cobolverse/cobstd", "suite": "tests/str-internals.cut",
+      "library": { "COBSTD": "copy" },
+      "about": "cobstd's string module: split, join, replace, find, pad" },
+    { "id": "date", "repo": "cobolverse/cobstd", "suite": "tests/date-internals.cut",
+      "library": { "COBSTD": "copy" },
+      "about": "cobstd's date module: days between, add days, weekdays, ISO dates" },
+    { "id": "bank", "repo": "vendor/cobmut", "home": "cobmut", "suite": "examples/bank.cut",
+      "about": "cobmut's example bank account: deposits, fees and interest" },
+    { "id": "grades", "repo": "vendor/cobmut", "home": "cobmut", "suite": "examples/grades.cut",
+      "about": "cobmut's free-format example: grading a class" }
+  ]
+}

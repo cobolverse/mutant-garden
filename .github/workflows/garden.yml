@@ -1,0 +1,108 @@
+name: Garden
+
+# Plants the garden: cobmut (vendor/cobmut) mutates every program in
+# tools/beds.json and runs its cutlass suites against each mutant with
+# GnuCOBOL, and site/ draws the result with cobgl. A real Chrome then opens
+# the page and checks it (tools/look.mjs); its pictures are the "look"
+# artifact.
+#
+# Every run keeps its harvest as the "garden" artifact and the built page as
+# the Pages artifact. Runs on main publish it to Pages (Pages must be on, with
+# GitHub Actions as its source); set the repository variable PUBLISH to
+# "false" to stop that.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+permissions:
+  contents: read
+
+concurrency:
+  group: garden-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harvest:
+    name: Plant the garden
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install GnuCOBOL
+        run: sudo apt-get update && sudo apt-get install -y gnucobol3 && cobc --version | head -1
+      - name: Build cobmut
+        run: cargo build --release --locked --manifest-path vendor/cobmut/Cargo.toml
+      - name: cobmut's own tests
+        run: cargo test --release --locked --manifest-path vendor/cobmut/Cargo.toml
+      - name: Run every bed's suites against every mutant
+        run: |
+          git clone -q --depth 1 https://github.com/cobolverse/cutlass "$RUNNER_TEMP/work/cutlass"
+          python3 -I tools/harvest.py \
+            --cobmut vendor/cobmut/target/release/cobmut \
+            --cutlass "$RUNNER_TEMP/work/cutlass/cutlass.py" \
+            --work "$RUNNER_TEMP/work" --out garden.json -j "$(nproc)" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            > harvest.txt 2>&1 || { tail -50 harvest.txt; exit 1; }
+          sed -n '/plants in/,$p' harvest.txt | tee tally.txt
+          { echo '### The harvest'; echo; echo '```'; cat tally.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: garden
+          path: |
+            garden.json
+            harvest.txt
+          retention-days: 30
+
+  site:
+    name: Build and look at the page
+    needs: harvest
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: garden
+      - name: Build
+        run: tools/build-site.sh _site garden.json
+      - name: Every program compiles with cobgl, and the data is sound
+        run: node tools/check.mjs _site
+      - name: Look at it in Chrome
+        run: |
+          npm install --no-save --no-package-lock playwright-core@1
+          LOOK_PRINT=1 CHROME="$(command -v google-chrome || command -v chromium)" node tools/look.mjs _site shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: look
+          path: shots
+          retention-days: 30
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Publish
+    needs: site
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH != 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

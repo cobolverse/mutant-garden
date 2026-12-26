@@ -1,0 +1,15 @@
+[package]
+name = "cobmut"
+version = "0.1.0"
+edition = "2021"
+description = "Mutation testing for COBOL: small deliberate bugs, run against your cutlass suites"
+license = "MIT"
+repository = "https://github.com/iladin/cobmut"
+keywords = ["cobol", "mutation-testing", "testing", "cutlass"]
+
+[dependencies]
+# the shared COBOL front end; no default features: no serde, nothing else
+cobfront = { git = "https://github.com/iladin/cobfront", default-features = false }
+
+[profile.release]
+debug = false

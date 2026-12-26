@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutant Garden · cobolverse</title>
+<meta name="description" content="cobmut's mutation testing results as a garden: one plant for each small bug put into real COBOL. Killed mutants wilt, survivors bloom.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="garden" aria-label="The garden: one plant for each mutant. Use the list for the same plants as text."></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="sign">
+  <h1>Mutant Garden</h1>
+  <p class="lede">Each plant is one small bug that <a href="https://github.com/cobolverse/mutant-garden/tree/main/vendor/cobmut">cobmut</a>
+    planted in real cobolverse COBOL. Where a <a href="https://github.com/cobolverse/cutlass">cutlass</a> test caught the bug, the plant wilted.
+    Where every test still passed, it's in bloom: each flower is a test nobody has written yet.</p>
+  <p id="counts"></p>
+</header>
+
+<aside id="key" aria-label="What the colours mean">
+  <div class="row" role="group" aria-label="Show">
+    <button type="button" data-show="all" aria-pressed="true">All</button>
+    <button type="button" data-show="bloom" aria-pressed="false">In bloom</button>
+    <button type="button" data-show="wilt" aria-pressed="false">Wilted</button>
+  </div>
+  <ul id="ops" aria-label="Operators: pick one to see only its plants"></ul>
+  <p class="wilts"><i class="w-fail"></i>a test failed <i class="w-timeout"></i>it hung <i class="w-error"></i>it crashed</p>
+  <label class="wind">Wind <input id="wind" type="range" min="0" max="4" step="0.1" value="1"></label>
+  <button type="button" id="list-toggle" aria-expanded="false" aria-controls="beds">Every plant as a list</button>
+</aside>
+
+<p id="nogpu" hidden></p>
+<div id="tip" hidden></div>
+
+<section id="card" hidden aria-live="polite">
+  <button type="button" class="x" data-close="card" aria-label="Close">×</button>
+  <p class="where" id="card-where"></p>
+  <h2 id="card-title"></h2>
+  <p id="card-fate"></p>
+  <div id="card-diff"></div>
+  <ol id="card-source" class="code"></ol>
+  <p class="links"><a id="card-link" href="#">The line on GitHub</a></p>
+  <nav class="step"><button type="button" id="prev" aria-label="The plant before">‹ before</button>
+    <button type="button" id="next-bloom">next in bloom</button>
+    <button type="button" id="next" aria-label="The plant after">after ›</button></nav>
+</section>
+
+<section id="beds" hidden>
+  <button type="button" class="x" data-close="beds" aria-label="Close">×</button>
+  <h2>Every bed, every plant</h2>
+  <div id="bed-list"></div>
+</section>
+
+<footer id="made"></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
