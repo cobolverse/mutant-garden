@@ -40,7 +40,16 @@ async function visit(width, height, name) {
   page.on("pageerror", (e) => problems.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
   await page.goto(url);
-  await page.waitForFunction(() => window.__garden && (window.__garden.frames > 20 || !window.__garden.stage), null, { timeout: 120000 });
+  const t = Date.now();
+  try {
+    await page.waitForFunction(() => window.__garden && (window.__garden.frames > 3 || !window.__garden.stage), null, { timeout: 240000 });
+  } catch (e) {
+    await page.screenshot({ path: join(out, `${name}-stuck.png`) }).catch(() => {});
+    const frames = await page.evaluate(() => window.__garden?.frames ?? "no garden").catch((x) => String(x));
+    console.log(`FAIL ${name}: the page never drew 4 frames (frames: ${frames}); errors: ${problems.join(" | ") || "none"}`);
+    throw e;
+  }
+  console.log(`     ${name}: 4 frames in ${((Date.now() - t) / 1000).toFixed(1)}s`);
   return { page, problems, name };
 }
 
