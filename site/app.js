@@ -112,8 +112,6 @@ try {
   $("#nogpu").hidden = false;
   $("#nogpu").textContent = `The garden needs WebGL 2 to grow (${e.message}). Every plant is still in the list.`;
 }
-layout();
-addEventListener("resize", layout);
 const t0 = performance.now();
 const clock = () => (performance.now() - t0) / 1000;
 let frames = 0;
@@ -180,6 +178,10 @@ $("#labels").addEventListener("click", (e) => {
   const b = e.target.closest("[data-bed]");
   if (b) openList(+b.dataset.bed);
 });
+
+// Now that everything it uses is defined
+layout();
+addEventListener("resize", layout);
 
 /* ---- finding a plant */
 function plantAt(ev) {
