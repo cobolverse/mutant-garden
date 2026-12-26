@@ -59,6 +59,7 @@ check("the page drew with WebGL", await page.evaluate(() => !!window.__garden.st
 await page.evaluate(() => { const w = document.querySelector("#wind"); w.value = 0; w.dispatchEvent(new Event("input")); });
 await page.waitForTimeout(1500);
 await page.screenshot({ path: join(out, "garden.png") });
+await page.screenshot({ path: join(out, "garden.jpg"), type: "jpeg", quality: 70 });
 
 // Read the picture back and look where the data says some flowers are.
 const seen = await page.evaluate(() => {
@@ -113,6 +114,7 @@ await page.waitForTimeout(400);
 const card2 = await page.evaluate(() => document.querySelector("#card-fate").textContent);
 check("its card names the test too", k.status !== 0 || card2.includes(k.killedBy), card2);
 await page.screenshot({ path: join(out, "card-wilt.png") });
+await page.screenshot({ path: join(out, "card-wilt.jpg"), type: "jpeg", quality: 60 });
 await page.keyboard.press("Escape");
 
 // Only one operator, then only survivors
@@ -130,6 +132,7 @@ check("the list has every plant", await page.evaluate(() => document.querySelect
 await page.screenshot({ path: join(out, "list.png") });
 // A link to a plant opens its card
 const linked = await page.evaluate(() => { const p = window.__garden.plants.find((q) => q.status === 1); return `#bed=${p.bed.id}&m=${p.m.id}`; });
+await page.goto("about:blank");
 await page.goto(url + linked);
 await page.waitForFunction(() => window.__garden && window.__garden.chosen >= 0, null, { timeout: 60000 });
 check("a link to a plant opens it", true, linked);
@@ -140,10 +143,18 @@ await page.close();
 const phone = await visit(390, 844, "phone");
 await phone.page.waitForTimeout(800);
 await phone.page.screenshot({ path: join(out, "phone.png") });
+await phone.page.screenshot({ path: join(out, "phone.jpg"), type: "jpeg", quality: 60 });
 check("the phone page draws without errors", phone.problems.length === 0, phone.problems.slice(0, 3).join(" | "));
 await phone.page.close();
 
 await writeFile(join(out, "report.json"), JSON.stringify({ url, results }, null, 1));
+if (process.env.LOOK_PRINT) {
+  const { readdir } = await import("node:fs/promises");
+  for (const f of (await readdir(out)).filter((f) => f.endsWith(".jpg"))) {
+    const b64 = (await readFile(join(out, f))).toString("base64");
+    for (let i = 0; i < b64.length; i += 4000) console.log(`SHOT ${f} ${b64.slice(i, i + 4000)}`);
+  }
+}
 await browser.close();
 server.close();
 process.exit(bad ? 1 : 0);

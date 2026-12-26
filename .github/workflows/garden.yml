@@ -80,7 +80,7 @@ jobs:
       - name: Look at it in Chrome
         run: |
           npm install --no-save --no-package-lock playwright-core@1
-          CHROME="$(command -v google-chrome || command -v chromium)" node tools/look.mjs _site shots
+          LOOK_PRINT=1 CHROME="$(command -v google-chrome || command -v chromium)" node tools/look.mjs _site shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:

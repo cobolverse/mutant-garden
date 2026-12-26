@@ -269,8 +269,14 @@ $("#bed-list").innerHTML = beds.map((bed, b) => `<h3 id="bed-${b}">${esc(bed.pro
 $("#bed-list").addEventListener("click", (e) => { const b = e.target.closest("[data-plant]"); if (b) openPlant(+b.dataset.plant); });
 if (!stage) openList();
 
-const want = location.hash.match(/bed=([^&]+)&m=(\d+)/);
-if (want) { const i = plants.findIndex((p) => p.bed.id === decodeURIComponent(want[1]) && p.m.id === +want[2]); if (i >= 0) openPlant(i); }
+function openFromHash() {
+  const want = location.hash.match(/bed=([^&]+)&m=(\d+)/);
+  if (!want) return;
+  const i = plants.findIndex((p) => p.bed.id === decodeURIComponent(want[1]) && p.m.id === +want[2]);
+  if (i >= 0 && i !== chosen) openPlant(i);
+}
+openFromHash();
+addEventListener("hashchange", openFromHash);
 
 // For tools/look.mjs, which checks the page in a real browser.
 window.__garden = { plants, beds, openPlant, get frames() { return frames; }, get stage() { return stage; }, get hover() { return hover; }, get chosen() { return chosen; } };
