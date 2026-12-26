@@ -71,10 +71,9 @@ tools/build-site.sh _site && npx serve _site
 
 ## Publishing
 
-Nothing is published yet. To publish: make the repository public (or use a
-plan that serves Pages from private ones), turn Pages on with "GitHub
-Actions" as the source, and set the repository variable `PUBLISH` to `true`.
-The next run on `main` then deploys the page.
+Every run on `main` deploys the page to GitHub Pages, once Pages is turned on
+for the repository with "GitHub Actions" as its source. Set the repository
+variable `PUBLISH` to `false` to stop deploying.
 
 ## Notes
 

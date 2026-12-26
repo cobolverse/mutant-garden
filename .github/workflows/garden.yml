@@ -7,8 +7,9 @@ name: Garden
 # artifact.
 #
 # Every run keeps its harvest as the "garden" artifact and the built page as
-# the Pages artifact. The deploy job publishes it only when the repository
-# variable PUBLISH is "true" and Pages is turned on (see the README).
+# the Pages artifact. Runs on main publish it to Pages (Pages must be on, with
+# GitHub Actions as its source); set the repository variable PUBLISH to
+# "false" to stop that.
 
 on:
   push:
@@ -94,7 +95,7 @@ jobs:
   deploy:
     name: Publish
     needs: site
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH != 'false'
     runs-on: ubuntu-latest
     permissions:
       pages: write
